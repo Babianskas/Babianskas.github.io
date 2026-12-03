@@ -1,0 +1,228 @@
+/* 2 užduotis – šriftai ir antraštės */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fa;
+    color: #263746;
+}
+
+/* Antraščių stiliai */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: Georgia, serif;
+    color: #123b56;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 44px;
+}
+
+h2 {
+    font-size: 36px;
+}
+
+h3 {
+    font-size: 26px;
+}
+
+h4 {
+    font-size: 22px;
+}
+
+h5 {
+    font-size: 18px;
+}
+
+h6 {
+    font-size: 16px;
+}
+
+/* Pastraipų stilius */
+
+p {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #34495e;
+    margin-bottom: 18px;
+}
+/* 3 užduotis – mygtukai ir nuorodos */
+
+button, .btn, .scroll-top {
+    background-color: #087f8c;
+    color: #ffffff;
+    border: 2px solid #087f8c;
+    border-radius: 12px;
+    padding: 10px 18px;
+    transition: all 0.3s ease;
+}
+
+/* Mygtukas užvedus pelę */
+
+button:hover, .btn:hover, .scroll-top:hover {
+    background-color: #123b56;
+    border-color: #123b56;
+    color: #ffffff;
+}
+
+/* Mygtukas paspaudimo metu */
+
+button:active, .btn:active, .scroll-top:active {
+    background-color: #092b40;
+    transform: scale(0.95);
+}
+
+/* Nuorodų stilius */
+
+a {
+    color: #087f8c;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #123b56;
+    text-decoration: underline;
+}
+/* 4 užduotis – elementų išdėstymas */
+
+#about, #resume, #portfolio {
+    padding: 45px 0;
+    margin-bottom: 25px;
+}
+
+/* Turinio blokų išvaizda */
+
+#about .container:not(.section-title),
+#resume .container:not(.section-title),
+#portfolio .container:not(.section-title),
+#skills .container:not(.section-title),
+#services .container:not(.section-title),
+#contact .container:not(.section-title) {
+    background-color: #f4f8fa;
+    padding: 30px;
+    border: 1px solid #d5e0e6;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Paveikslėlių užapvalinimas */
+
+#about img, #portfolio img {
+    border-radius: 12px;
+}
+/* 5 užduotis – navigacijos meniu */
+
+.navmenu a {
+    background-color: #e2edf2;
+    border-radius: 12px;
+    border: 1px solid #b8cdd8;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.navmenu a:hover,
+.navmenu .active {
+    background-color: #087f8c;
+    color: white;
+}
+
+/* 5 užduotis – progreso juostos */
+
+.skills .progress-bar-wrap {
+    height: 14px;
+    background-color: #dce5eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skills .progress-bar {
+    height: 14px;
+    background: linear-gradient(90deg, #087f8c, #26a69a);
+    border-radius: 10px;
+}
+/* Papildoma užduotis – sąrašų stiliai */
+
+/* Nenumeruotas sąrašas */
+#services ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+#services ul li {
+    margin-bottom: 8px;
+}
+
+#services ul li::before {
+    content: "✓";
+    color: #087f8c;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Numeruotas sąrašas */
+#services ol {
+    list-style: none;
+    counter-reset: etapas;
+    padding-left: 20px;
+}
+
+#services ol > li {
+    counter-increment: etapas;
+    margin-bottom: 12px;
+}
+
+#services ol > li::before {
+    content: counter(etapas) ".";
+    color: #087f8c;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Įdėtinis sąrašas */
+#services ol ul {
+    padding-left: 35px;
+    margin-top: 10px;
+}
+
+#services ol ul li::before {
+    content: "➜";
+    color: #64748b;
+}
+/* Papildoma užduotis – lentelės stilius */
+
+#services table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #087f8c;
+}
+
+/* Lentelės antraštė */
+#services table thead th {
+    background-color: #087f8c;
+    color: white;
+    font-weight: bold;
+}
+
+/* Lentelės langeliai */
+#services table th,
+#services table td {
+    padding: 15px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #c5d5dc;
+}
+
+/* Zebros stilius */
+#services table tbody tr:nth-child(odd) td {
+    background-color: #e4f2f2;
+}
+
+#services table tbody tr:nth-child(even) td {
+    background-color: #ffffff;
+}
+
+/* Efektas užvedus pelę */
+#services table tbody tr:hover td {
+    background-color: #c4e5e3;
+}
