@@ -595,7 +595,93 @@
 
     </div>
   </div>
+<!-- 11 laboratorinis darbas - kontaktu forma -->
+<div class="container mt-5">
 
+  <h3>Kontaktų forma</h3>
+  <p>Užpildykite duomenis ir įvertinkite svetainę.</p>
+
+  <form id="contactForm" novalidate>
+
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <label for="vardas">Vardas</label>
+        <input type="text" id="vardas" class="form-control" required>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="col-md-6">
+        <label for="pavarde">Pavardė</label>
+        <input type="text" id="pavarde" class="form-control" required>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="col-md-6">
+        <label for="email">El. paštas</label>
+        <input type="email" id="email" class="form-control" required>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="col-md-6">
+        <label for="telefonas">Telefono numeris</label>
+        <input type="tel" id="telefonas" class="form-control"
+               placeholder="+370 6xx xxxxx" required>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="col-12">
+        <label for="adresas">Adresas</label>
+        <input type="text" id="adresas" class="form-control" required>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="col-12">
+        <h4>Svetainės vertinimas (1–10)</h4>
+      </div>
+
+      <div class="col-md-4">
+        <label for="klausimas1">Svetainės dizainas</label>
+        <input type="number" id="klausimas1" class="form-control"
+               min="1" max="10" required>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="col-md-4">
+        <label for="klausimas2">Svetainės patogumas</label>
+        <input type="number" id="klausimas2" class="form-control"
+               min="1" max="10" required>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="col-md-4">
+        <label for="klausimas3">Svetainės turinys</label>
+        <input type="number" id="klausimas3" class="form-control"
+               min="1" max="10" required>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="col-12 text-center mt-4">
+        <button type="submit" id="submitBtn"
+                class="btn btn-primary" disabled>
+          Siųsti
+        </button>
+
+        <button type="button" id="clearBtn"
+                class="btn btn-secondary">
+          Išvalyti
+        </button>
+      </div>
+
+    </div>
+
+  </form>
+
+  <div id="formResult" class="mt-4" aria-live="polite"></div>
+  <div id="averageResult" class="mt-3" aria-live="polite"></div>
+
+</div>
+<!-- Kontaktu formos pabaiga -->
 </section><!-- /Contact Section -->
 
   </main>
@@ -631,6 +717,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

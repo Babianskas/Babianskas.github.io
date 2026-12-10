@@ -548,3 +548,91 @@ a:hover {
         animation: none;
     }
 }
+
+/* =================================
+   11 laboratorinis darbas
+   Kontaktu formos dizainas
+   ================================= */
+
+/* Formos laukeliai */
+#contactForm .form-control {
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid #c5d5df;
+  transition: 0.3s;
+}
+
+/* Pasirinktas laukelis */
+#contactForm .form-control:focus {
+  border-color: #087f8c;
+  box-shadow: 0 0 5px rgba(8, 127, 140, 0.3);
+}
+
+/* Laukeliu pavadinimai */
+#contactForm label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #153d52;
+}
+
+/* Validacijos klaidos */
+#contactForm .is-invalid {
+  border: 2px solid #dc3545;
+  background-color: #fff5f5;
+}
+
+#contactForm .error-message {
+  display: block;
+  color: #c62828;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* Neaktyvus mygtukas */
+#submitBtn:disabled {
+  background-color: #a0aab2;
+  border-color: #a0aab2;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.7;
+  pointer-events: auto;
+}
+
+/* Aktyvus siuntimo mygtukas */
+#submitBtn:not(:disabled) {
+  background-color: #087f8c;
+  border-color: #087f8c;
+}
+
+/* Formos mygtukai */
+#contactForm button {
+  padding: 12px 30px;
+  border-radius: 8px;
+  margin: 5px;
+}
+
+/* Pateikti formos duomenys */
+#formResult:not(:empty) {
+  background-color: #ffffff;
+  border: 1px solid #c5d5df;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow-wrap: anywhere;
+}
+
+#formResult p {
+  margin-bottom: 8px;
+}
+
+/* Vertinimu vidurkis */
+#averageResult:not(:empty) {
+  background-color: #e0f3e8;
+  border: 2px solid #087f8c;
+  border-radius: 10px;
+  padding: 18px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #153d52;
+  text-align: center;
+}
