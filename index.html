@@ -427,17 +427,17 @@
 
       <div class="xp-info">
         <span>Bendras XP</span>
-        <h3>180 XP</h3>
+        <h3 id="totalXP">0 XP</h3>
       </div>
 
       <div class="xp-info">
         <span>Lygis</span>
-        <h3>3</h3>
+        <h3 id="currentLevel">1</h3>
       </div>
 
       <div class="xp-info">
         <span>Rangas</span>
-        <h3>Specialistas</h3>
+        <h3 id="currentRank">Pradedantysis</h3>
       </div>
 
     </div>
@@ -447,29 +447,29 @@
       <h4>Progresas iki kito lygio</h4>
 
       <div class="xp-track">
-        <div class="xp-fill" style="width: 60%;">
-          60%
+        <div class="xp-fill" id="xpFill" style="width: 0%;">
+          0%
         </div>
       </div>
 
-      <p>180 / 300 XP</p>
+      <p id="xpProgressText">0 / 50 XP</p>
     </div>
 
     <!-- Igudziu statistika -->
     <div class="competency-stats">
 
       <div>
-        <h3>8</h3>
+        <h3 id="totalSkills">0</h3>
         <p>Visi įgūdžiai</p>
       </div>
 
       <div>
-        <h3>4</h3>
+        <h3 id="completedSkills">0</h3>
         <p>Atlikta</p>
       </div>
 
       <div>
-        <h3>50%</h3>
+        <h3 id="completedPercent">0%</h3>
         <p>Atliktų įgūdžių procentas</p>
       </div>
 
@@ -481,64 +481,19 @@
       <!-- Planuojama -->
       <div class="kanban-column planned">
         <h3>Planuojama</h3>
-
-        <div class="skill-card">
-          <h4>Mikrovaldikliai</h4>
-          <p>Būsena: Planuojama</p>
-          <span>60 XP</span>
-        </div>
-
-        <div class="skill-card">
-          <h4>PCB projektavimas</h4>
-          <p>Būsena: Planuojama</p>
-          <span>50 XP</span>
-        </div>
+        <div id="plannedSkills"></div>
       </div>
 
       <!-- Mokomasi -->
       <div class="kanban-column learning">
         <h3>Mokomasi</h3>
-
-        <div class="skill-card">
-          <h4>C programavimas</h4>
-          <p>Būsena: Mokomasi</p>
-          <span>40 XP</span>
-        </div>
-
-        <div class="skill-card">
-          <h4>Signalų analizė</h4>
-          <p>Būsena: Mokomasi</p>
-          <span>50 XP</span>
-        </div>
+        <div id="learningSkills"></div>
       </div>
 
       <!-- Atlikta -->
       <div class="kanban-column completed">
         <h3>Atlikta</h3>
-
-        <div class="skill-card">
-          <h4>MATLAB</h4>
-          <p>Būsena: Atlikta</p>
-          <span>60 XP</span>
-        </div>
-
-        <div class="skill-card">
-          <h4>KiCad</h4>
-          <p>Būsena: Atlikta</p>
-          <span>40 XP</span>
-        </div>
-
-        <div class="skill-card">
-          <h4>Multimetro naudojimas</h4>
-          <p>Būsena: Atlikta</p>
-          <span>30 XP</span>
-        </div>
-
-        <div class="skill-card">
-          <h4>Osciloskopo naudojimas</h4>
-          <p>Būsena: Atlikta</p>
-          <span>50 XP</span>
-        </div>
+        <div id="finishedSkills"></div>
       </div>
 
     </div>

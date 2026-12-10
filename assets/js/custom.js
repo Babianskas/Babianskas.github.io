@@ -174,3 +174,256 @@ document.addEventListener("DOMContentLoaded", function () {
   checkForm();
 
 });
+// ==========================================
+// 12 laboratorinis darbas
+// Kompetenciju pazangos modulis
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Igudziu masyvas
+  const skills = [
+    { name: "Mikrovaldikliai", status: "Planuojama", xp: 60 },
+    { name: "PCB projektavimas", status: "Planuojama", xp: 50 },
+    { name: "C programavimas", status: "Mokomasi", xp: 40 },
+    { name: "Signalų analizė", status: "Mokomasi", xp: 50 },
+    { name: "MATLAB", status: "Atlikta", xp: 60 },
+    { name: "KiCad", status: "Atlikta", xp: 40 },
+    { name: "Multimetro naudojimas", status: "Atlikta", xp: 30 },
+    { name: "Osciloskopo naudojimas", status: "Atlikta", xp: 50 }
+  ];
+
+  const statuses = ["Planuojama", "Mokomasi", "Atlikta"];
+  // Igudziu busenu issaugojimas
+function saveSkills() {
+
+  localStorage.setItem(
+    "competencySkills",
+    JSON.stringify(skills)
+  );
+
+}
+
+// Igudziu busenu atkurimas
+function loadSkills() {
+
+  const saved = localStorage.getItem("competencySkills");
+
+  if (saved) {
+
+    const savedSkills = JSON.parse(saved);
+
+    skills.forEach(function (skill) {
+
+      const savedSkill = savedSkills.find(
+        item => item.name === skill.name
+      );
+
+      if (savedSkill && statuses.includes(savedSkill.status)) {
+        skill.status = savedSkill.status;
+      }
+
+    });
+
+  }
+
+}
+
+  // 1. Dinaminis korteliu generavimas
+  function renderSkills() {
+
+    const columns = {
+      "Planuojama": document.getElementById("plannedSkills"),
+      "Mokomasi": document.getElementById("learningSkills"),
+      "Atlikta": document.getElementById("finishedSkills")
+    };
+
+    Object.values(columns).forEach(function (column) {
+      column.replaceChildren();
+    });
+
+    skills.forEach(function (skill, index) {
+
+      const card = document.createElement("div");
+      card.className = "skill-card";
+
+      const title = document.createElement("h4");
+      title.textContent = skill.name;
+
+      const status = document.createElement("p");
+      status.textContent = "Būsena: " + skill.status;
+
+      const xp = document.createElement("span");
+      xp.textContent = skill.xp + " XP";
+
+      const select = document.createElement("select");
+      select.className = "skill-status";
+      select.setAttribute("aria-label", skill.name + " būsena");
+
+      statuses.forEach(function (item) {
+
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+
+        if (item === skill.status) {
+          option.selected = true;
+        }
+
+        select.appendChild(option);
+
+      });
+
+      select.addEventListener("change", function () {
+        changeStatus(index, select.value);
+      });
+
+      card.append(title, status, xp, select);
+
+      columns[skill.status].appendChild(card);
+
+    });
+
+  }
+
+  // 2. Igudzio busenos keitimas
+  function changeStatus(index, newStatus) {
+
+  skills[index].status = newStatus;
+
+  saveSkills();
+
+  updateModule();
+
+}
+  // 3. Bendro XP skaiciavimas
+  function calculateXP() {
+
+    return skills
+      .filter(skill => skill.status === "Atlikta")
+      .reduce((sum, skill) => sum + skill.xp, 0);
+
+  }
+
+  // 4. Lygio ir rango nustatymas
+  function getLevel(xp) {
+
+    if (xp >= 300) {
+      return {
+        level: 4,
+        rank: "Profesionalas",
+        min: 300,
+        max: 300
+      };
+    } else if (xp >= 150) {
+      return {
+        level: 3,
+        rank: "Specialistas",
+        min: 150,
+        max: 300
+      };
+    } else if (xp >= 50) {
+      return {
+        level: 2,
+        rank: "Praktikantas",
+        min: 50,
+        max: 150
+      };
+    } else {
+      return {
+        level: 1,
+        rank: "Pradedantysis",
+        min: 0,
+        max: 50
+      };
+    }
+
+  }
+
+  // 5. XP, lygio ir rango atnaujinimas
+  function updateXP() {
+
+    const xp = calculateXP();
+    const info = getLevel(xp);
+
+    document.getElementById("totalXP").textContent =
+      xp + " XP";
+
+    document.getElementById("currentLevel").textContent =
+      info.level;
+
+    document.getElementById("currentRank").textContent =
+      info.rank;
+
+    updateProgress(xp, info);
+
+  }
+
+  // 6. Progreso juostos atnaujinimas
+  function updateProgress(xp, info) {
+
+    let progress;
+
+    if (info.level === 4) {
+      progress = 100;
+    } else {
+      progress = Math.round(
+        (xp - info.min) /
+        (info.max - info.min) * 100
+      );
+    }
+
+    const xpFill = document.getElementById("xpFill");
+
+    xpFill.style.width = progress + "%";
+    xpFill.textContent = progress + "%";
+
+    const progressText =
+      document.getElementById("xpProgressText");
+
+    if (info.level === 4) {
+      progressText.textContent =
+        xp + " XP – pasiektas maksimalus lygis (100%)";
+    } else {
+      progressText.textContent =
+        xp + " / " + info.max + " XP (" + progress + "%)";
+    }
+
+  }
+
+  // 7. Igudziu statistikos atnaujinimas
+  function updateStatistics() {
+
+    const total = skills.length;
+
+    const completed = skills.filter(function (skill) {
+      return skill.status === "Atlikta";
+    }).length;
+
+    const percent = Math.round(completed / total * 100);
+
+    document.getElementById("totalSkills").textContent =
+      total;
+
+    document.getElementById("completedSkills").textContent =
+      completed;
+
+    document.getElementById("completedPercent").textContent =
+      percent + "%";
+
+  }
+
+  // 8. Viso modulio atnaujinimas
+  function updateModule() {
+
+    renderSkills();
+    updateXP();
+    updateStatistics();
+
+  }
+
+  // Pradinis modulio paleidimas
+loadSkills();
+updateModule();
+
+});
